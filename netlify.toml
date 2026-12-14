@@ -1,0 +1,23 @@
+# Despliegue en Netlify.
+#
+# El runtime de Next (@netlify/plugin-nextjs) NO se declara aquí a propósito:
+# Netlify lo instala solo al detectar Next en el proyecto, y así la versión del
+# runtime la mantiene ellos. Declararlo a mano obliga a fijarlo y a actualizarlo
+# cuando cambie.
+#
+# La `RAWG_API_KEY` se configura en el panel (Site configuration ->
+# Environment variables), nunca en este archivo: es un secreto y esto va al
+# repo. `RAWG_API_URL` es opcional, tiene default en el código.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # next 16.5.1 pide >=20.9.0; en local vamos con la 22.
+  NODE_VERSION = "22"
+
+# `netlify dev` levanta el dev server de Next en vez de servir el build.
+[dev]
+  command = "npm run dev"
+  targetPort = 3000
